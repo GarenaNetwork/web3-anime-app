@@ -1,0 +1,585 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Autumn Shinobi Palette - Boruto-era cinematic warmth */
+    --background: 20 15% 8%;
+    --foreground: 35 30% 90%;
+
+    --card: 20 20% 12%;
+    --card-foreground: 35 30% 90%;
+
+    --popover: 20 20% 10%;
+    --popover-foreground: 35 30% 90%;
+
+    /* Crimson Chakra */
+    --primary: 0 75% 45%;
+    --primary-foreground: 35 30% 95%;
+
+    /* Amber Gold */
+    --secondary: 38 80% 50%;
+    --secondary-foreground: 20 15% 8%;
+
+    /* Parchment Muted */
+    --muted: 30 15% 20%;
+    --muted-foreground: 35 20% 60%;
+
+    /* Twilight Accent */
+    --accent: 260 40% 40%;
+    --accent-foreground: 35 30% 95%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 35 30% 95%;
+
+    --border: 30 20% 25%;
+    --input: 30 20% 20%;
+    --ring: 38 80% 50%;
+
+    --radius: 0.5rem;
+
+    /* ============ SHINOBI CLAN EYE COLORS ============ */
+    /* 🔴 Crimson-Eye Clan - ember red + molten glow veins */
+    --eye-crimson: 0 80% 50%;
+    --eye-crimson-glow: 10 90% 60%;
+    --eye-crimson-vein: 355 85% 45%;
+    
+    /* 🌀 Spiral-Seal Clan - gold spiral faintly animated */
+    --eye-spiral: 45 90% 55%;
+    --eye-spiral-glow: 50 95% 65%;
+    --eye-spiral-core: 40 85% 50%;
+    
+    /* ⚪ White-Iris Clan - milky gradient with pearl shimmer */
+    --eye-white-iris: 0 0% 92%;
+    --eye-white-shimmer: 200 30% 95%;
+    --eye-white-pearl: 180 20% 88%;
+    
+    /* ⚫ Shade-Weaver Clan - violet core with smoky glaze */
+    --eye-shade: 280 60% 50%;
+    --eye-shade-smoke: 270 40% 35%;
+    --eye-shade-core: 290 70% 55%;
+    
+    /* ⚙️ Tech-Ninja Clan - electric blue grid reflections */
+    --eye-tech: 200 90% 55%;
+    --eye-tech-grid: 190 85% 60%;
+    --eye-tech-pulse: 210 95% 65%;
+    
+    /* 🍂 Leafborne Clan - warm amber hue with green leaf shimmer */
+    --eye-leafborne: 38 85% 50%;
+    --eye-leafborne-leaf: 120 40% 45%;
+    --eye-leafborne-shimmer: 45 90% 60%;
+    
+    /* 🟣 Frost-Veil Clan - silver-violet with crystalline sparkle */
+    --eye-frost: 270 30% 75%;
+    --eye-frost-crystal: 280 20% 85%;
+    --eye-frost-sparkle: 260 40% 80%;
+
+    /* ============ CUSTOM SHINOBI COLORS ============ */
+    --crimson: 0 75% 45%;
+    --crimson-glow: 0 80% 55%;
+    --crimson-deep: 355 70% 35%;
+    --amber: 38 80% 50%;
+    --amber-glow: 42 90% 60%;
+    --amber-warm: 35 85% 55%;
+    --gold: 45 85% 55%;
+    --gold-dim: 40 60% 40%;
+    --gold-bright: 48 95% 65%;
+    --burnt-orange: 25 80% 45%;
+    --sunset-rose: 15 70% 55%;
+    --twilight: 260 40% 25%;
+    --twilight-deep: 250 50% 15%;
+    --twilight-indigo: 240 45% 20%;
+    --parchment: 35 30% 85%;
+    --parchment-dark: 30 25% 20%;
+    --parchment-warm: 38 35% 80%;
+    --ink: 20 30% 10%;
+    --ink-soft: 25 25% 15%;
+    --leaf-red: 5 70% 50%;
+    --leaf-gold: 45 90% 55%;
+    --leaf-orange: 30 85% 50%;
+    --chakra-blue: 210 80% 55%;
+    --chakra-purple: 280 60% 50%;
+    --chakra-green: 150 60% 45%;
+
+    /* ============ CINEMATIC LIGHTING ============ */
+    --rim-light: 45 90% 75%;
+    --key-light: 35 60% 90%;
+    --fill-light: 25 40% 70%;
+    --ambient-warm: 30 50% 20%;
+    --bloom-orange: 30 80% 60%;
+    --bloom-rose: 350 60% 55%;
+
+    /* ============ GRADIENTS ============ */
+    --gradient-autumn: linear-gradient(135deg, hsl(0 75% 45%) 0%, hsl(38 80% 50%) 50%, hsl(45 85% 55%) 100%);
+    --gradient-twilight: linear-gradient(180deg, hsl(260 40% 25%) 0%, hsl(20 15% 8%) 100%);
+    --gradient-parchment: linear-gradient(135deg, hsl(35 30% 85% / 0.1) 0%, hsl(30 25% 20% / 0.05) 100%);
+    --gradient-crimson-glow: radial-gradient(circle, hsl(0 80% 55% / 0.4) 0%, transparent 70%);
+    --gradient-gold-glow: radial-gradient(circle, hsl(42 90% 60% / 0.3) 0%, transparent 70%);
+    --gradient-cinematic-sky: linear-gradient(180deg, hsl(30 60% 65%) 0%, hsl(350 50% 55%) 40%, hsl(260 40% 30%) 100%);
+    --gradient-sunset-bloom: radial-gradient(ellipse at 50% 0%, hsl(35 80% 60% / 0.4) 0%, transparent 60%);
+    --gradient-chakra-aura: radial-gradient(circle, var(--chakra-color, hsl(0 80% 55%)) 0%, transparent 60%);
+
+    /* ============ SHADOWS ============ */
+    --shadow-crimson: 0 0 40px hsl(0 75% 45% / 0.4);
+    --shadow-gold: 0 0 30px hsl(38 80% 50% / 0.3);
+    --shadow-ambient: 0 20px 60px hsl(20 15% 5% / 0.8);
+    --shadow-card: 0 10px 40px hsl(20 15% 5% / 0.6), inset 0 1px 0 hsl(38 80% 50% / 0.1);
+    --shadow-rim: 0 0 20px hsl(45 90% 75% / 0.3);
+    --shadow-chakra: 0 0 60px var(--chakra-color, hsl(0 80% 55% / 0.5));
+    --shadow-cel: 4px 4px 0 hsl(20 30% 10% / 0.3);
+
+    /* Sidebar */
+    --sidebar-background: 20 20% 10%;
+    --sidebar-foreground: 35 30% 90%;
+    --sidebar-primary: 0 75% 45%;
+    --sidebar-primary-foreground: 35 30% 95%;
+    --sidebar-accent: 30 20% 18%;
+    --sidebar-accent-foreground: 35 30% 90%;
+    --sidebar-border: 30 20% 25%;
+    --sidebar-ring: 38 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image: 
+      radial-gradient(ellipse at 50% 0%, hsl(30 40% 15% / 0.5) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, hsl(350 30% 15% / 0.3) 0%, transparent 40%),
+      radial-gradient(ellipse at 20% 80%, hsl(260 30% 12% / 0.4) 0%, transparent 50%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .text-gradient-autumn {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-autumn);
+  }
+
+  .text-gradient-sunset {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--sunset-rose)) 50%, hsl(var(--crimson)) 100%);
+  }
+
+  .border-gold-trim {
+    @apply border-2;
+    border-image: var(--gradient-autumn) 1;
+  }
+
+  .glow-crimson {
+    box-shadow: var(--shadow-crimson);
+  }
+
+  .glow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .glow-rim {
+    box-shadow: var(--shadow-rim);
+  }
+
+  .parchment-bg {
+    @apply bg-card/80 backdrop-blur-sm;
+    background-image: var(--gradient-parchment);
+  }
+
+  /* ============ ANIME BUTTON STYLES ============ */
+  .anime-button {
+    @apply relative overflow-hidden transition-all duration-300;
+    @apply before:absolute before:inset-0 before:opacity-0 before:transition-opacity before:duration-300;
+    @apply hover:before:opacity-100;
+  }
+
+  .anime-button::before {
+    background: var(--gradient-crimson-glow);
+  }
+
+  /* ============ CEL-SHADED EFFECTS ============ */
+  .cel-shade {
+    box-shadow: var(--shadow-cel);
+    border: 2px solid hsl(var(--ink) / 0.4);
+  }
+
+  .cel-shade-soft {
+    box-shadow: 3px 3px 0 hsl(var(--ink) / 0.2);
+  }
+
+  .ink-stroke {
+    text-shadow: 2px 2px 0 hsl(var(--ink)), -1px -1px 0 hsl(var(--ink) / 0.5);
+  }
+
+  .ink-outline {
+    text-shadow: 
+      1px 1px 0 hsl(var(--ink) / 0.8),
+      -1px 1px 0 hsl(var(--ink) / 0.8),
+      1px -1px 0 hsl(var(--ink) / 0.8),
+      -1px -1px 0 hsl(var(--ink) / 0.8);
+  }
+
+  /* ============ CHAKRA AURA EFFECTS ============ */
+  .chakra-aura {
+    position: relative;
+  }
+
+  .chakra-aura::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: inherit;
+    background: radial-gradient(circle, var(--aura-color, hsl(0 80% 55% / 0.3)) 0%, transparent 70%);
+    animation: chakraBreath 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .chakra-rim {
+    position: relative;
+  }
+
+  .chakra-rim::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, transparent 40%, hsl(var(--rim-light) / 0.6) 50%, transparent 60%);
+    animation: rimShift 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* ============ EYE CLAN STYLES ============ */
+  .eye-crimson {
+    --aura-color: hsl(var(--eye-crimson-glow) / 0.4);
+    background: radial-gradient(circle at 30% 30%, 
+      hsl(var(--eye-crimson-glow)) 0%, 
+      hsl(var(--eye-crimson)) 40%, 
+      hsl(var(--eye-crimson-vein)) 100%);
+  }
+
+  .eye-spiral {
+    --aura-color: hsl(var(--eye-spiral-glow) / 0.4);
+    background: conic-gradient(from 0deg at 50% 50%,
+      hsl(var(--eye-spiral)) 0deg,
+      hsl(var(--eye-spiral-glow)) 90deg,
+      hsl(var(--eye-spiral-core)) 180deg,
+      hsl(var(--eye-spiral)) 360deg);
+  }
+
+  .eye-white-iris {
+    --aura-color: hsl(var(--eye-white-shimmer) / 0.3);
+    background: radial-gradient(circle at 35% 35%,
+      hsl(var(--eye-white-shimmer)) 0%,
+      hsl(var(--eye-white-iris)) 50%,
+      hsl(var(--eye-white-pearl)) 100%);
+  }
+
+  .eye-shade {
+    --aura-color: hsl(var(--eye-shade-core) / 0.4);
+    background: radial-gradient(circle at 40% 40%,
+      hsl(var(--eye-shade-core)) 0%,
+      hsl(var(--eye-shade)) 40%,
+      hsl(var(--eye-shade-smoke)) 100%);
+  }
+
+  .eye-tech {
+    --aura-color: hsl(var(--eye-tech-pulse) / 0.4);
+    background: 
+      repeating-linear-gradient(90deg, transparent 0%, transparent 20%, hsl(var(--eye-tech-grid) / 0.3) 20%, hsl(var(--eye-tech-grid) / 0.3) 22%),
+      repeating-linear-gradient(0deg, transparent 0%, transparent 20%, hsl(var(--eye-tech-grid) / 0.3) 20%, hsl(var(--eye-tech-grid) / 0.3) 22%),
+      radial-gradient(circle at 50% 50%, hsl(var(--eye-tech-pulse)) 0%, hsl(var(--eye-tech)) 60%);
+  }
+
+  .eye-leafborne {
+    --aura-color: hsl(var(--eye-leafborne-shimmer) / 0.4);
+    background: radial-gradient(circle at 35% 35%,
+      hsl(var(--eye-leafborne-shimmer)) 0%,
+      hsl(var(--eye-leafborne)) 50%,
+      hsl(var(--eye-leafborne-leaf) / 0.6) 100%);
+  }
+
+  .eye-frost {
+    --aura-color: hsl(var(--eye-frost-sparkle) / 0.3);
+    background: radial-gradient(circle at 30% 30%,
+      hsl(var(--eye-frost-sparkle)) 0%,
+      hsl(var(--eye-frost-crystal)) 40%,
+      hsl(var(--eye-frost)) 100%);
+  }
+
+  /* ============ ANIMATION CLASSES ============ */
+  .chakra-pulse {
+    animation: chakraPulse 2s ease-in-out infinite;
+  }
+
+  .chakra-flow {
+    animation: chakraFlow 4s ease-in-out infinite;
+  }
+
+  .float-gentle {
+    animation: floatGentle 6s ease-in-out infinite;
+  }
+
+  .leaf-drift {
+    animation: leafDrift 15s linear infinite;
+  }
+
+  .shimmer {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .shimmer-fast {
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  .rim-glow {
+    animation: rimGlow 2s ease-in-out infinite;
+  }
+
+  .particle-float {
+    animation: particleFloat 8s ease-in-out infinite;
+  }
+
+  /* ============ CINEMATIC BACKGROUND LAYERS ============ */
+  .bg-cinematic {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-cinematic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-cinematic-sky);
+    opacity: 0.3;
+    z-index: 0;
+  }
+
+  .bg-cinematic::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: var(--gradient-sunset-bloom);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ============ PARALLAX LAYERS ============ */
+  .parallax-layer-bg {
+    transform: translateZ(-2px) scale(3);
+  }
+
+  .parallax-layer-mid {
+    transform: translateZ(-1px) scale(2);
+  }
+
+  .parallax-layer-fg {
+    transform: translateZ(0) scale(1);
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============ KEYFRAME ANIMATIONS ============ */
+@keyframes chakraPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes chakraBreath {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes chakraFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes rimShift {
+  0%, 100% {
+    opacity: 0.4;
+    transform: rotate(0deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes rimGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px hsl(var(--rim-light) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--rim-light) / 0.6);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes leafDrift {
+  0% {
+    transform: translateY(-100vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateY(-10px) translateX(5px) scale(1.1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-5px) translateX(-5px) scale(1);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-15px) translateX(3px) scale(0.9);
+    opacity: 0.7;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes eyeShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes spiralRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes techPulse {
+  0%, 100% {
+    opacity: 0.6;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-eye-shimmer {
+  animation: eyeShimmer 4s ease-in-out infinite;
+  background-size: 200% 200%;
+}
+
+.animate-spiral-rotate {
+  animation: spiralRotate 10s linear infinite;
+}
+
+.animate-tech-pulse {
+  animation: techPulse 2s ease-in-out infinite;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
+
+.animation-delay-1000 {
+  animation-delay: 1000ms;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2000ms;
+}
